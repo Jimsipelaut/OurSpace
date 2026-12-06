@@ -10,7 +10,9 @@ class CoupleRepository {
 
   String _generateInviteCode() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    final rnd = Random();
+    // Kode undangan adalah satu-satunya kunci masuk Couple Space:
+    // wajib acak kriptografis, bukan PRNG biasa (D-24).
+    final rnd = Random.secure();
     return List.generate(6, (index) => chars[rnd.nextInt(chars.length)]).join();
   }
 

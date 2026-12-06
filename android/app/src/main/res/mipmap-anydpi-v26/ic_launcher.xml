@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon Puvluf (D-24): dua cincin saling mengait = dua orang,
+     latar Luxury Dark #0E1014, aksen sand #E6D3C3. Dipakai Android 8+
+     (API 26+); perangkat lebih lama tetap memakai ic_launcher.png lama. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

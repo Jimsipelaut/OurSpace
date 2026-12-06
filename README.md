@@ -115,8 +115,8 @@ PUFLUV-APPS/
 │       ├── dates/             # DateListScreen, DateFormScreen, DateProvider
 │       ├── home/              # HomeScreen, HomeProvider, ReactionTagBottomSheet
 │       ├── moment/            # MomentEditScreen, MomentProvider
-│       ├── splash/            # SplashScreen, SplashProvider
-│       └── theme/             # AppColors, AppText, AppTheme + komponen UI bersama (app_widgets.dart)
+│       ├── splash/            # SplashScreen
+│       └── theme/             # app_theme.dart (AppColors, AppText, AppTheme) + app_widgets.dart (komponen UI bersama)
 ├── test/                      # 15 Unit Tests (Model & Date Calculation)
 ├── docs/                      # Dokumentasi teknis, use-case, ERD, dan keputusan arsitektur
 ├── PROGRESS.md                # Laporan tahapan pengerjaan fase demi fase
@@ -168,3 +168,4 @@ No issues found!
    flutter build apk --release
    ```
    Tersedia di `build/app/outputs/flutter-apk/app-release.apk` (**50.9 MB**).
+

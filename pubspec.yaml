@@ -1,7 +1,7 @@
 name: puvluf
-description: "A new Flutter project."
+description: "Puvluf — aplikasi momen privat untuk dua orang: satu moment aktif (foto, caption, mood), countdown tanggal penting, dan widget homescreen Android 4x2. Tanpa chat, tanpa history."
 publish_to: 'none'
-version: 0.1.0
+version: 1.0.0+1
 
 environment:
   sdk: ^3.9.2
