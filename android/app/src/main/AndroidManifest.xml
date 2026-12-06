@@ -32,6 +32,17 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
+        <!-- FCM (Batch 2): kanal notifikasi bawaan + ikon/warna notifikasi -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="puvluf_moment" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@mipmap/ic_launcher" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/ic_launcher_background" />
+
         <!-- Home Screen Widget Receiver (D-15) -->
         <receiver
             android:name=".PufluvWidgetProvider"

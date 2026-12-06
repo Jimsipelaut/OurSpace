@@ -1,7 +1,7 @@
 name: puvluf
 description: "Puvluf — aplikasi momen privat untuk dua orang: satu moment aktif (foto, caption, mood), countdown tanggal penting, dan widget homescreen Android 4x2. Tanpa chat, tanpa history."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.9.2
@@ -11,6 +11,7 @@ dependencies:
     sdk: flutter
   firebase_core: ^5.0.0
   firebase_auth: ^7.0.0
+  firebase_messaging: ^16.0.0
   cloud_firestore: ^7.0.0
   provider: ^6.1.5+1
   intl: ^0.20.3

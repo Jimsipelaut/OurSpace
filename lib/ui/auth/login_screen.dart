@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import 'auth_provider.dart';
 import 'register_screen.dart';
 import '../couple/couple_setup_screen.dart';
+import '../demo/demo_home_screen.dart';
 import '../home/home_screen.dart';
+import '../../data/utils/fcm_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_widgets.dart';
 
@@ -39,6 +41,10 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!mounted) return;
 
     if (success) {
+      // FCM (Batch 2): daftarkan token perangkat milik user ini.
+      await FcmService.syncTokenForCurrentUser();
+      if (!mounted) return;
+
       final user = authProvider.user;
       if (user != null && user.coupleId != null && user.coupleId!.isNotEmpty) {
         Navigator.of(context).pushReplacement(
@@ -224,6 +230,22 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: const Text('Daftar'),
                       ),
                     ],
+                  ),
+                  const SizedBox(height: 8),
+                  // Mode Demo (Batch 2): masuk data contoh tanpa akun —
+                  // untuk pameran & presentasi online.
+                  AppOutlineButton(
+                    label: 'Coba Mode Demo',
+                    icon: Icons.play_circle_outline,
+                    onPressed: auth.isLoading
+                        ? null
+                        : () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const DemoHomeScreen(),
+                              ),
+                            );
+                          },
                   ),
                 ],
               ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
@@ -7,6 +8,7 @@ import 'data/repository/auth_repository.dart';
 import 'data/repository/couple_repository.dart';
 import 'data/repository/date_repository.dart';
 import 'data/repository/moment_repository.dart';
+import 'data/utils/fcm_service.dart';
 import 'firebase_options.dart';
 import 'ui/auth/auth_provider.dart';
 import 'ui/couple/couple_provider.dart';
@@ -23,6 +25,12 @@ void main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+
+    // FCM (Batch 2): handler latar untuk menyegarkan widget saat
+    // aplikasi ditutup + fondasi token perangkat. Kegagalan FCM
+    // tidak boleh menghalangi aplikasi berjalan.
+    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    await FcmService.initialize();
   } catch (e, stack) {
     debugPrint('Firebase initialization failed: $e\n$stack');
   }
