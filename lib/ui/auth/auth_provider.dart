@@ -116,6 +116,20 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+  /// Kosongkan coupleId lokal setelah ruang dihapus (D-27),
+  /// agar routing berikutnya masuk ke CoupleSetupScreen.
+  void clearCoupleId() {
+    if (_user == null) return;
+    _user = UserModel(
+      uid: _user!.uid,
+      name: _user!.name,
+      email: _user!.email,
+      coupleId: null,
+      createdAt: _user!.createdAt,
+    );
+    notifyListeners();
+  }
+
   Future<bool> sendPasswordReset(String email) async {
     _setLoading(true);
     _clearError();

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../auth/auth_provider.dart';
 import '../auth/login_screen.dart';
+import '../couple/couple_setup_screen.dart';
 import '../dates/date_list_screen.dart';
 import '../moment/moment_edit_screen.dart';
 import 'home_provider.dart';
@@ -276,6 +277,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   Navigator.pop(sheetCtx);
                   _showInvite(ctx, hp.couple!.inviteCode);
                 }),
+              if (hp.couple != null)
+                MenuTile(icon: Icons.delete_outline, label: 'Hapus Ruang Couple', destructive: true, onTap: () {
+                  Navigator.pop(sheetCtx);
+                  _confirmDeleteCouple(ctx, auth, hp);
+                }),
               const Divider(height: 24, color: AppColors.surfaceHigh),
               MenuTile(icon: Icons.logout, label: 'Keluar dari Akun', destructive: true, onTap: () {
                 Navigator.pop(sheetCtx);
@@ -284,6 +290,50 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  void _confirmDeleteCouple(BuildContext ctx, AuthProvider auth, HomeProvider hp) {
+    showDialog(
+      context: ctx,
+      builder: (dialogCtx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: Text('Hapus ruang couple?', style: AppFonts.fraunces(color: AppColors.text, fontSize: 22)),
+        content: Text(
+          'Ruang ini beserta semua moment, tanggal penting, dan reaksi di dalamnya akan dihapus permanen untuk kamu dan pasanganmu. Tindakan ini tidak bisa dibatalkan.',
+          style: AppFonts.dmSans(color: AppColors.muted, fontSize: 14),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialogCtx), child: Text('Batal', style: AppFonts.dmSans(color: AppColors.muted))),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Colors.redAccent, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+            onPressed: () async {
+              Navigator.pop(dialogCtx);
+              try {
+                await hp.deleteCouple();
+                auth.clearCoupleId();
+                if (ctx.mounted) {
+                  Navigator.of(ctx).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (_) => const CoupleSetupScreen()),
+                    (_) => false,
+                  );
+                }
+              } catch (e) {
+                if (ctx.mounted) {
+                  ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
+                    content: Text('Gagal menghapus ruang: $e'),
+                    backgroundColor: AppColors.surface,
+                    behavior: SnackBarBehavior.floating,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ));
+                }
+              }
+            },
+            child: Text('Hapus Permanen', style: AppFonts.dmSans(fontWeight: FontWeight.w600)),
+          ),
+        ],
       ),
     );
   }

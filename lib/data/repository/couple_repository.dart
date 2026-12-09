@@ -145,6 +145,54 @@ class CoupleRepository {
     });
   }
 
+  /// Hapus ruang couple beserta seluruh isinya (D-27).
+  ///
+  /// Satu WriteBatch atomik: semua dokumen moments/reactions/
+  /// importantDates, dokumen invite, dokumen couple, dan coupleId
+  /// kedua member dikosongkan. Security Rules mengizinkan member
+  /// menghapus isi ruang dan mengosongkan coupleId pasangan hanya
+  /// bila dokumen couple berakhir tidak ada (existsAfter), sehingga
+  /// tidak ada yang bisa mengeluarkan orang lain dari ruang aktif.
+  Future<void> deleteCouple({
+    required String coupleId,
+    required String userId,
+  }) async {
+    final coupleRef =
+        _firestore.collection(FirestoreCollections.couples).doc(coupleId);
+    final coupleSnap = await coupleRef.get();
+    if (!coupleSnap.exists || coupleSnap.data() == null) {
+      throw Exception('Ruang couple tidak ditemukan');
+    }
+    final couple = CoupleModel.fromMap(coupleId, coupleSnap.data()!);
+    if (couple.memberA != userId && couple.memberB != userId) {
+      throw Exception('Anda bukan anggota ruang couple ini');
+    }
+
+    final batch = _firestore.batch();
+    for (final sub in [
+      FirestoreCollections.moments,
+      FirestoreCollections.reactions,
+      FirestoreCollections.importantDates,
+    ]) {
+      final docs = await coupleRef.collection(sub).get();
+      for (final doc in docs.docs) {
+        batch.delete(doc.reference);
+      }
+    }
+    batch.delete(
+        _firestore.collection(FirestoreCollections.invites).doc(couple.inviteCode));
+    batch.delete(coupleRef);
+    for (final memberId in [couple.memberA, couple.memberB]) {
+      if (memberId != null) {
+        batch.update(
+          _firestore.collection(FirestoreCollections.users).doc(memberId),
+          {'coupleId': null},
+        );
+      }
+    }
+    await batch.commit();
+  }
+
   Future<void> updateReactionTags(String coupleId, List<String> tags) async {
     final cleanTags = tags
         .map((t) => t.trim())
