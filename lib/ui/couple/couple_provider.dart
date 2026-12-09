@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../../data/model/couple_model.dart';
 import '../../data/model/user_model.dart';
 import '../../data/repository/couple_repository.dart';
+import '../../data/utils/app_log.dart';
 
 class CoupleProvider with ChangeNotifier {
   final CoupleRepository _repository;
@@ -79,7 +80,7 @@ class CoupleProvider with ChangeNotifier {
 
   String _parseError(dynamic error) {
     final msg = error.toString();
-    debugPrint('[CoupleProvider] Error details: $msg');
+    AppLog.error('Couple', 'Error details', msg);
     if (msg.contains('tidak valid') || msg.contains('tidak ditemukan')) {
       return 'Kode undangan tidak valid';
     } else if (msg.contains('sudah penuh')) {

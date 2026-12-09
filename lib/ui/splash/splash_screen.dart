@@ -6,6 +6,7 @@ import '../couple/couple_setup_screen.dart';
 import '../home/home_screen.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_widgets.dart';
+import '../../data/utils/app_log.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -37,11 +38,11 @@ class _SplashScreenState extends State<SplashScreen> {
       await authProvider.checkAuthSession().timeout(
         const Duration(seconds: 5),
         onTimeout: () {
-          debugPrint('Auth session check timed out after 5s');
+          AppLog.warn('Splash', 'Auth session check timed out after 5s');
         },
       );
     } catch (e) {
-      debugPrint('Error during session check: $e');
+      AppLog.error('Splash', 'Error during session check', e);
     }
 
     if (!mounted) return;

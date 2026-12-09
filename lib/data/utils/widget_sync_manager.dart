@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:path_provider/path_provider.dart';
 import '../model/important_date_model.dart';
 import '../model/moment_model.dart';
+import 'app_log.dart';
 
 class WidgetSyncManager {
   static const String androidWidgetProvider = 'PufluvWidgetProvider';
@@ -29,7 +29,9 @@ class WidgetSyncManager {
 
         try {
           await Process.run('chmod', ['644', imageFile.path]);
-        } catch (_) {}
+        } catch (_) {
+          // Best-effort: chmod gagal tidak boleh menggagalkan sinkronisasi widget.
+        }
 
         await HomeWidget.saveWidgetData<String>(
           'partner_image_path',
@@ -108,9 +110,9 @@ class WidgetSyncManager {
         androidName: androidWidgetProvider,
         qualifiedAndroidName: 'com.pufluv.app.$androidWidgetProvider',
       );
-      debugPrint('[WidgetSyncManager] Native widget successfully updated!');
+      AppLog.info('WidgetSync', 'Native widget successfully updated');
     } catch (e, stack) {
-      debugPrint('[WidgetSyncManager] Failed to sync widget: $e\n$stack');
+      AppLog.error('WidgetSync', 'Failed to sync widget', e, stack);
     }
   }
 
@@ -138,9 +140,9 @@ class WidgetSyncManager {
         androidName: androidWidgetProvider,
         qualifiedAndroidName: 'com.pufluv.app.$androidWidgetProvider',
       );
-      debugPrint('[WidgetSyncManager] Widget data cleared on logout.');
+      AppLog.info('WidgetSync', 'Widget data cleared on logout');
     } catch (e) {
-      debugPrint('[WidgetSyncManager] Failed to clear widget data: $e');
+      AppLog.error('WidgetSync', 'Failed to clear widget data', e);
     }
   }
 }

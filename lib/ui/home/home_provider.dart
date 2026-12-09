@@ -11,6 +11,7 @@ import '../../data/repository/date_repository.dart';
 import '../../data/repository/moment_repository.dart';
 import '../../data/repository/reaction_repository.dart';
 import '../../data/utils/widget_sync_manager.dart';
+import '../../data/utils/app_log.dart';
 
 class HomeProvider with ChangeNotifier {
   final CoupleRepository _coupleRepository;
@@ -144,7 +145,7 @@ class HomeProvider with ChangeNotifier {
           notifyListeners();
         },
         onError: (err) {
-          debugPrint('[HomeProvider] Moment stream error: $err');
+          AppLog.error('Home', 'Moment stream error', err);
         },
       );
 
@@ -156,7 +157,7 @@ class HomeProvider with ChangeNotifier {
           notifyListeners();
         },
         onError: (err) {
-          debugPrint('[HomeProvider] Date stream error: $err');
+          AppLog.error('Home', 'Date stream error', err);
         },
       );
 
@@ -167,7 +168,7 @@ class HomeProvider with ChangeNotifier {
           notifyListeners();
         },
         onError: (err) {
-          debugPrint('[HomeProvider] Reaction stream error: $err');
+          AppLog.error('Home', 'Reaction stream error', err);
         },
       );
 
@@ -184,7 +185,7 @@ class HomeProvider with ChangeNotifier {
           }
         },
         onError: (err) {
-          debugPrint('[HomeProvider] Couple stream error: $err');
+          AppLog.error('Home', 'Couple stream error', err);
         },
       );
     } catch (e) {
@@ -202,7 +203,9 @@ class HomeProvider with ChangeNotifier {
         if (!_decodedImageCache.containsKey(cacheKey)) {
           try {
             _decodedImageCache[cacheKey] = base64Decode(m.photoBase64);
-          } catch (_) {}
+          } catch (_) {
+            // Foto Base64 rusak dilewati; UI menampilkan placeholder.
+          }
         }
       }
     }
@@ -241,7 +244,7 @@ class HomeProvider with ChangeNotifier {
         tag: tag,
       );
     } catch (e) {
-      debugPrint('[HomeProvider] Failed to send reaction: $e');
+      AppLog.error('Home', 'Failed to send reaction', e);
     }
   }
 
@@ -251,7 +254,7 @@ class HomeProvider with ChangeNotifier {
     try {
       await _coupleRepository.updateReactionTags(_currentCoupleId!, tags);
     } catch (e) {
-      debugPrint('[HomeProvider] Failed to update reaction tags: $e');
+      AppLog.error('Home', 'Failed to update reaction tags', e);
       rethrow;
     }
   }

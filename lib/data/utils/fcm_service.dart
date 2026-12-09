@@ -1,9 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
 import '../firestore_collections.dart';
+import 'app_log.dart';
 
 /// Handler pesan FCM saat aplikasi di latar belakang / ditutup.
 ///
@@ -36,7 +36,7 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
       qualifiedAndroidName: 'com.pufluv.app.PufluvWidgetProvider',
     );
   } catch (e) {
-    debugPrint('FCM background handler gagal: $e');
+    AppLog.error('FCM', 'Background handler gagal', e);
   }
 }
 
@@ -69,7 +69,7 @@ class FcmService {
       await syncTokenForCurrentUser();
       messaging.onTokenRefresh.listen((_) => syncTokenForCurrentUser());
     } catch (e) {
-      debugPrint('FcmService.initialize gagal: $e');
+      AppLog.error('FCM', 'initialize gagal', e);
     }
   }
 
@@ -89,7 +89,7 @@ class FcmService {
     } catch (e) {
       // Dokumen user belum ada / sedang offline: token akan dicoba
       // lagi pada initialize() berikutnya. Jangan ganggu alur login.
-      debugPrint('FcmService.syncTokenForCurrentUser gagal: $e');
+      AppLog.error('FCM', 'syncTokenForCurrentUser gagal', e);
     }
   }
 }

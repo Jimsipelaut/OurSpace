@@ -31,7 +31,9 @@ class _DateFormScreenState extends State<DateFormScreen> {
       _recurring = widget.existing!.recurring;
       try {
         _selectedDate = DateFormat('yyyy-MM-dd').parseStrict(widget.existing!.date);
-      } catch (_) {}
+      } catch (_) {
+        // Tanggal lama tidak valid: biarkan pilihan tanggal kosong.
+      }
     }
   }
 
