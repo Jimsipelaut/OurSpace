@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/couple_model.dart';
+import '../firestore_collections.dart';
 
 class CoupleRepository {
   final FirebaseFirestore _firestore;
@@ -17,7 +18,7 @@ class CoupleRepository {
   }
 
   Future<CoupleModel> createCouple(String userId) async {
-    final userRef = _firestore.collection('users').doc(userId);
+    final userRef = _firestore.collection(FirestoreCollections.users).doc(userId);
 
     // 1. Validasi awal status user (BR-01, FR-03)
     final userSnap = await userRef.get();
@@ -29,14 +30,14 @@ class CoupleRepository {
     }
 
     // 2. Buat coupleId baru
-    final coupleRef = _firestore.collection('couples').doc();
+    final coupleRef = _firestore.collection(FirestoreCollections.couples).doc();
     final coupleId = coupleRef.id;
 
     // 3. Generate invite code unik
     String inviteCode = _generateInviteCode();
     bool codeExists = true;
     while (codeExists) {
-      final inviteDoc = await _firestore.collection('invites').doc(inviteCode).get();
+      final inviteDoc = await _firestore.collection(FirestoreCollections.invites).doc(inviteCode).get();
       if (!inviteDoc.exists) {
         codeExists = false;
       } else {
@@ -67,7 +68,7 @@ class CoupleRepository {
       transaction.set(coupleRef, couple.toMap());
 
       // Simpan index invite code
-      final inviteRef = _firestore.collection('invites').doc(inviteCode);
+      final inviteRef = _firestore.collection(FirestoreCollections.invites).doc(inviteCode);
       transaction.set(inviteRef, {'coupleId': coupleId});
 
       // Update user coupleId
@@ -81,14 +82,14 @@ class CoupleRepository {
     final cleanCode = inviteCode.trim().toUpperCase();
 
     // 1. Cari invite code di koleksi invites
-    final inviteDoc = await _firestore.collection('invites').doc(cleanCode).get();
+    final inviteDoc = await _firestore.collection(FirestoreCollections.invites).doc(cleanCode).get();
     if (!inviteDoc.exists || inviteDoc.data() == null) {
       throw Exception('Kode undangan tidak valid atau tidak ditemukan');
     }
 
     final coupleId = inviteDoc.data()!['coupleId'] as String;
-    final coupleRef = _firestore.collection('couples').doc(coupleId);
-    final userRef = _firestore.collection('users').doc(userId);
+    final coupleRef = _firestore.collection(FirestoreCollections.couples).doc(coupleId);
+    final userRef = _firestore.collection(FirestoreCollections.users).doc(userId);
 
     // 2. Jalankan runTransaction secara atomik (D-06, BR-01, FR-03)
     return await _firestore.runTransaction((transaction) async {
@@ -126,7 +127,7 @@ class CoupleRepository {
   }
 
   Future<CoupleModel?> getCouple(String coupleId) async {
-    final doc = await _firestore.collection('couples').doc(coupleId).get();
+    final doc = await _firestore.collection(FirestoreCollections.couples).doc(coupleId).get();
     if (!doc.exists || doc.data() == null) return null;
     return CoupleModel.fromMap(doc.id, doc.data()!);
   }
@@ -139,7 +140,7 @@ class CoupleRepository {
         .take(6)
         .toList();
 
-    await _firestore.collection('couples').doc(coupleId).update({
+    await _firestore.collection(FirestoreCollections.couples).doc(coupleId).update({
       'reactionTags': cleanTags,
     });
   }

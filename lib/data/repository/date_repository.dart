@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/important_date_model.dart';
+import '../firestore_collections.dart';
 
 class DateRepository {
   final FirebaseFirestore _firestore;
@@ -9,9 +10,9 @@ class DateRepository {
 
   Stream<List<ImportantDateModel>> observeDates({required String coupleId}) {
     return _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('importantDates')
+        .collection(FirestoreCollections.importantDates)
         .orderBy('date')
         .snapshots()
         .map((snapshot) {
@@ -28,9 +29,9 @@ class DateRepository {
     required bool recurring,
   }) async {
     final ref = _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('importantDates')
+        .collection(FirestoreCollections.importantDates)
         .doc();
 
     final dateModel = ImportantDateModel(
@@ -52,9 +53,9 @@ class DateRepository {
     required bool recurring,
   }) async {
     final ref = _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('importantDates')
+        .collection(FirestoreCollections.importantDates)
         .doc(dateId);
 
     await ref.update({
@@ -69,9 +70,9 @@ class DateRepository {
     required String dateId,
   }) async {
     final ref = _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('importantDates')
+        .collection(FirestoreCollections.importantDates)
         .doc(dateId);
 
     await ref.delete();

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/moment_model.dart';
+import '../firestore_collections.dart';
 
 class MomentRepository {
   final FirebaseFirestore _firestore;
@@ -15,9 +16,9 @@ class MomentRepository {
     String? mood,
   }) async {
     final momentRef = _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('moments')
+        .collection(FirestoreCollections.moments)
         .doc(uid);
 
     final moment = MomentModel(
@@ -40,9 +41,9 @@ class MomentRepository {
     String? mood,
   }) async {
     final momentRef = _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('moments')
+        .collection(FirestoreCollections.moments)
         .doc(uid);
 
     await momentRef.update({
@@ -57,9 +58,9 @@ class MomentRepository {
     required String uid,
   }) async {
     final doc = await _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('moments')
+        .collection(FirestoreCollections.moments)
         .doc(uid)
         .get();
 
@@ -72,9 +73,9 @@ class MomentRepository {
     required String uid,
   }) {
     return _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('moments')
+        .collection(FirestoreCollections.moments)
         .doc(uid)
         .snapshots()
         .map((doc) {
@@ -87,9 +88,9 @@ class MomentRepository {
     required String coupleId,
   }) {
     return _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('moments')
+        .collection(FirestoreCollections.moments)
         .snapshots()
         .map((snapshot) {
       return snapshot.docs

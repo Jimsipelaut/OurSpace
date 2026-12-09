@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
+import '../firestore_collections.dart';
 
 /// Handler pesan FCM saat aplikasi di latar belakang / ditutup.
 ///
@@ -82,7 +83,7 @@ class FcmService {
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null) return;
       await FirebaseFirestore.instance
-          .collection('users')
+          .collection(FirestoreCollections.users)
           .doc(user.uid)
           .update({'fcmToken': token});
     } catch (e) {

@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../model/user_model.dart';
+import '../firestore_collections.dart';
 
 class AuthRepository {
   final FirebaseAuth _auth;
@@ -17,7 +18,7 @@ class AuthRepository {
   User? get currentFirebaseUser => _auth.currentUser;
 
   Future<UserModel?> getUserProfile(String uid) async {
-    final doc = await _firestore.collection('users').doc(uid).get();
+    final doc = await _firestore.collection(FirestoreCollections.users).doc(uid).get();
     if (!doc.exists || doc.data() == null) {
       return null;
     }
@@ -47,7 +48,7 @@ class AuthRepository {
       createdAt: Timestamp.now(),
     );
 
-    await _firestore.collection('users').doc(user.uid).set(userModel.toMap());
+    await _firestore.collection(FirestoreCollections.users).doc(user.uid).set(userModel.toMap());
     return userModel;
   }
 
@@ -75,7 +76,7 @@ class AuthRepository {
         coupleId: null,
         createdAt: Timestamp.now(),
       );
-      await _firestore.collection('users').doc(user.uid).set(fallbackModel.toMap());
+      await _firestore.collection(FirestoreCollections.users).doc(user.uid).set(fallbackModel.toMap());
       return fallbackModel;
     }
 

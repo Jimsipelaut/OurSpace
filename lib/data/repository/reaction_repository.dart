@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/reaction_model.dart';
+import '../firestore_collections.dart';
 
 class ReactionRepository {
   final FirebaseFirestore _firestore;
@@ -9,9 +10,9 @@ class ReactionRepository {
 
   Stream<List<ReactionModel>> getReactionsStream(String coupleId) {
     return _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('reactions')
+        .collection(FirestoreCollections.reactions)
         .snapshots()
         .map((snapshot) {
       return snapshot.docs
@@ -27,9 +28,9 @@ class ReactionRepository {
   }) async {
     final cleanTag = tag.trim().length > 16 ? tag.trim().substring(0, 16) : tag.trim();
     await _firestore
-        .collection('couples')
+        .collection(FirestoreCollections.couples)
         .doc(coupleId)
-        .collection('reactions')
+        .collection(FirestoreCollections.reactions)
         .doc(uid)
         .set({
       'tag': cleanTag,
