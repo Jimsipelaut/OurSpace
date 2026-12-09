@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Splash native: latar gelap yang sama dengan tema aplikasi, tanpa kilatan putih -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@color/pufluv_bg" />
+    <item android:drawable="@color/ourspace_bg" />
 </layer-list>
