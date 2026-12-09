@@ -43,11 +43,11 @@ void main() async {
     AppLog.error('Main', 'DateFormatting initialization failed', e);
   }
 
-  runApp(const PufLuvApp());
+  runApp(const OurSpaceApp());
 }
 
-class PufLuvApp extends StatelessWidget {
-  const PufLuvApp({super.key});
+class OurSpaceApp extends StatelessWidget {
+  const OurSpaceApp({super.key});
 
   @override
   Widget build(BuildContext context) {
