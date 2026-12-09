@@ -1,1 +1,1 @@
-{"dependencies":{"firebase-admin":"^13.0.0","firebase-functions":"^6.0.0"},"description":"Pengirim push Puvluf (opsional, butuh Blaze) — lihat docs/BATCH2-FCM-AND-DEMO.md","engines":{"node":"20"},"main":"index.js","name":"puvluf-functions","private":true}
+{"dependencies":{"firebase-admin":"^13.0.0","firebase-functions":"^6.0.0"},"description":"Pengirim push OurSpace (opsional, butuh Blaze) — lihat docs/BATCH2-FCM-AND-DEMO.md","engines":{"node":"20"},"main":"index.js","name":"puvluf-functions","private":true}

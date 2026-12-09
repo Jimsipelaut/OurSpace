@@ -110,8 +110,8 @@ class _CoupleSetupView extends StatelessWidget {
                       onPressed: () {
                         SharePlus.instance.share(
                           ShareParams(
-                            text: 'Yuk gabung di ruang privat kita di PUFLUV! Masukkan kode undangan: $inviteCode',
-                            subject: 'Undangan PUFLUV Space',
+                            text: 'Yuk gabung di ruang privat kita di OurSpace! Masukkan kode undangan: $inviteCode',
+                            subject: 'Undangan OurSpace',
                           ),
                         );
                       },

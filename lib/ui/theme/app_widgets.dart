@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
 
-/// Wordmark "PUFLUV" kecil berspasi lebar, sama seperti di top bar Home.
+/// Wordmark "OURSPACE" kecil berspasi lebar, sama seperti di top bar Home.
 class AppBrand extends StatelessWidget {
   const AppBrand({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      'PUFLUV',
+      'OURSPACE',
       style: AppText.body(
         12,
         weight: FontWeight.w500,

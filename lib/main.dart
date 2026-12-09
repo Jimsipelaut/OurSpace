@@ -88,7 +88,7 @@ class PufLuvApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        title: 'PUFLUV',
+        title: 'OurSpace',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.dark(),
         darkTheme: AppTheme.dark(),

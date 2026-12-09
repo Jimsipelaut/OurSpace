@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../theme/app_theme.dart';
 
 class ReactionTagBottomSheet extends StatefulWidget {
   final List<String> currentTags;
@@ -124,7 +125,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
       child: Container(
         height: 580,
         decoration: const BoxDecoration(
-          color: Color(0xFF181B22),
+          color: AppColors.surface,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(28),
             topRight: Radius.circular(28),
@@ -146,7 +147,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                       style: GoogleFonts.dmSans(
                         fontSize: 18,
                         fontWeight: FontWeight.w500,
-                        color: const Color(0xFFFAF6F1),
+                        color: AppColors.text,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -154,7 +155,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                       'Buat sendiri. Maksimal 6 tag.',
                       style: GoogleFonts.dmSans(
                         fontSize: 13,
-                        color: const Color(0xFF9AA0AA),
+                        color: AppColors.muted,
                       ),
                     ),
                   ],
@@ -162,14 +163,14 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0E1014),
+                    color: AppColors.bg,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     '${_tags.length}/6',
                     style: GoogleFonts.dmSans(
                       fontSize: 12,
-                      color: const Color(0xFFE6D3C3),
+                      color: AppColors.accent,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -183,7 +184,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
               'Nama tag',
               style: GoogleFonts.dmSans(
                 fontSize: 12,
-                color: const Color(0xFF9AA0AA),
+                color: AppColors.muted,
               ),
             ),
             const SizedBox(height: 8),
@@ -193,7 +194,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                   child: Container(
                     height: 48,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0E1014),
+                      color: AppColors.bg,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
                     ),
@@ -203,14 +204,14 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                       controller: _inputController,
                       style: GoogleFonts.dmSans(
                         fontSize: 15,
-                        color: const Color(0xFFFAF6F1),
+                        color: AppColors.text,
                       ),
                       maxLength: 14,
                       decoration: const InputDecoration(
                         border: InputBorder.none,
                         counterText: '',
                         hintText: 'Hati-hati',
-                        hintStyle: TextStyle(color: Color(0xFF6B7380)),
+                        hintStyle: TextStyle(color: AppColors.hint),
                       ),
                       onSubmitted: (_) => _addTag(),
                     ),
@@ -224,7 +225,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                     width: 48,
                     height: 48,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0E1014),
+                      color: AppColors.bg,
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
                     ),
@@ -237,7 +238,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                 ),
                 const SizedBox(width: 8),
                 IconButton(
-                  icon: const Icon(Icons.add_circle, color: Color(0xFFE6D3C3), size: 32),
+                  icon: const Icon(Icons.add_circle, color: AppColors.accent, size: 32),
                   onPressed: _tags.length < 6 && currentInputText.isNotEmpty ? _addTag : null,
                 ),
               ],
@@ -249,7 +250,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                 '$charCount/16',
                 style: GoogleFonts.dmSans(
                   fontSize: 12,
-                  color: const Color(0xFF9AA0AA),
+                  color: AppColors.muted,
                 ),
               ),
             ),
@@ -260,7 +261,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
               'Pratinjau',
               style: GoogleFonts.dmSans(
                 fontSize: 12,
-                color: const Color(0xFF9AA0AA),
+                color: AppColors.muted,
               ),
             ),
             const SizedBox(height: 8),
@@ -270,7 +271,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: const Color(0xFFE6D3C3)),
+                  border: Border.all(color: AppColors.accent),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -281,7 +282,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                       currentInputText.isNotEmpty ? currentInputText : 'Hati-hati',
                       style: GoogleFonts.dmSans(
                         fontSize: 14,
-                        color: const Color(0xFFE6D3C3),
+                        color: AppColors.accent,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -296,7 +297,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
               'Tag kalian',
               style: GoogleFonts.dmSans(
                 fontSize: 12,
-                color: const Color(0xFF9AA0AA),
+                color: AppColors.muted,
               ),
             ),
             const SizedBox(height: 8),
@@ -308,7 +309,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                 return Container(
                   padding: const EdgeInsets.only(left: 14, right: 6, top: 4, bottom: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0E1014),
+                    color: AppColors.bg,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -318,7 +319,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                         tag,
                         style: GoogleFonts.dmSans(
                           fontSize: 13,
-                          color: const Color(0xFFFAF6F1),
+                          color: AppColors.text,
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -330,7 +331,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                           child: Icon(
                             Icons.close,
                             size: 16,
-                            color: Color(0xFF9AA0AA),
+                            color: AppColors.muted,
                           ),
                         ),
                       ),
@@ -348,8 +349,8 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
               child: ElevatedButton(
                 onPressed: _isSaving ? null : _handleSave,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFE6D3C3),
-                  foregroundColor: const Color(0xFF14161B),
+                  backgroundColor: AppColors.accent,
+                  foregroundColor: AppColors.onAccent,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(26),
                   ),
@@ -359,7 +360,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                     ? const SizedBox(
                         height: 20,
                         width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF14161B)),
+                        child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.onAccent),
                       )
                     : Text(
                         'Simpan tag',

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Token warna resmi PUFLUV (Luxury Dark Theme, keputusan D-19).
+/// Token warna resmi OurSpace (Luxury Dark Theme, keputusan D-19).
 /// Nilainya diambil langsung dari desain Home / Tag balasan / Widget 4×2.
 class AppColors {
   AppColors._();

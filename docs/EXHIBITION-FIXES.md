@@ -1,5 +1,7 @@
 # Perbaikan Pra-Pameran (D-24)
 
+> **Catatan migrasi (9 Desember 2026):** OurSpace adalah kelanjutan project Puvluf. Repository ini dimigrasikan dari `Jimsipelaut/PUFLUV-APPS` dengan seluruh histori commit yang utuh; catatan historis di bawah ini tetap merujuk nama Puvluf sesuai konteks waktunya.
+
 Catatan perubahan dari audit menyeluruh PUFLUV-APPS menjelang pameran
 mata kuliah Digital Kreatif (HIMSI). Keputusan ini melengkapi
 `docs/DECISIONS.md` sebagai D-24.

@@ -1,5 +1,7 @@
 # 08 — Checklist Fase 3 (Project Setup)
 
+> **Catatan migrasi (9 Desember 2026):** OurSpace adalah kelanjutan project Puvluf. Repository ini dimigrasikan dari `Jimsipelaut/PUFLUV-APPS` dengan seluruh histori commit yang utuh; catatan historis di bawah ini tetap merujuk nama Puvluf sesuai konteks waktunya.
+
 Dikerjakan setelah Fase 2 berstatus DONE di `PROGRESS.md`.
 
 - [x] Konfirmasi: migrasi Flutter (D-14), Android package `com.pufluv.app`
