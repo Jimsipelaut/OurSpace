@@ -243,6 +243,27 @@ class HomeProvider with ChangeNotifier {
     }
   }
 
+  /// Bubarkan ruang couple beserta seluruh isinya (D-27).
+  /// Melempar exception bila gagal agar UI bisa menampilkan pesan.
+  Future<void> deleteCouple() async {
+    if (_currentCoupleId == null || _currentUserId == null) return;
+    await _coupleRepository.deleteCouple(
+      coupleId: _currentCoupleId!,
+      userId: _currentUserId!,
+    );
+    await _momentSub?.cancel();
+    await _dateSub?.cancel();
+    await _reactionSub?.cancel();
+    await _coupleSub?.cancel();
+    _couple = null;
+    _moments = [];
+    _dates = [];
+    _reactions = [];
+    _currentCoupleId = null;
+    await WidgetSyncManager.clearWidgetData();
+    notifyListeners();
+  }
+
   /// Update daftar custom tag balasan (maksimal 6 tag)
   Future<void> updateReactionTags(List<String> tags) async {
     if (_currentCoupleId == null) return;
