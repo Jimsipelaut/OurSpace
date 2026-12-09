@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../theme/app_theme.dart';
 
@@ -18,7 +17,7 @@ class MenuTile extends StatelessWidget {
     final color = destructive ? Colors.redAccent : AppColors.text;
     return ListTile(
       leading: Icon(icon, color: destructive ? Colors.redAccent : AppColors.accent, size: 22),
-      title: Text(label, style: GoogleFonts.dmSans(color: color, fontSize: 15)),
+      title: Text(label, style: AppFonts.dmSans(color: color, fontSize: 15)),
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

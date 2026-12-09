@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../home_provider.dart';
 import '../../theme/app_theme.dart';
 
@@ -15,7 +14,7 @@ class TopBar extends StatelessWidget {
       children: [
         Text(
           'OURSPACE',
-          style: GoogleFonts.fraunces(
+          style: AppFonts.fraunces(
             fontSize: 18,
             fontWeight: FontWeight.w600,
             letterSpacing: 2.0,

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -295,10 +294,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       builder: (dialogCtx) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text('Keluar?', style: GoogleFonts.fraunces(color: AppColors.text, fontSize: 22)),
-        content: Text('Semua data tetap aman. Kamu bisa masuk kembali kapan saja.', style: GoogleFonts.dmSans(color: AppColors.muted, fontSize: 14)),
+        title: Text('Keluar?', style: AppFonts.fraunces(color: AppColors.text, fontSize: 22)),
+        content: Text('Semua data tetap aman. Kamu bisa masuk kembali kapan saja.', style: AppFonts.dmSans(color: AppColors.muted, fontSize: 14)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogCtx), child: Text('Batal', style: GoogleFonts.dmSans(color: AppColors.muted))),
+          TextButton(onPressed: () => Navigator.pop(dialogCtx), child: Text('Batal', style: AppFonts.dmSans(color: AppColors.muted))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: Colors.redAccent, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
             onPressed: () async {
@@ -311,7 +310,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 );
               }
             },
-            child: Text('Keluar', style: GoogleFonts.dmSans(fontWeight: FontWeight.w600)),
+            child: Text('Keluar', style: AppFonts.dmSans(fontWeight: FontWeight.w600)),
           ),
         ],
       ),

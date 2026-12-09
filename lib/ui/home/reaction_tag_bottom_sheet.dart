@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 
 class ReactionTagBottomSheet extends StatefulWidget {
@@ -144,7 +143,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                   children: [
                     Text(
                       'Tag balasan',
-                      style: GoogleFonts.dmSans(
+                      style: AppFonts.dmSans(
                         fontSize: 18,
                         fontWeight: FontWeight.w500,
                         color: AppColors.text,
@@ -153,7 +152,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                     const SizedBox(height: 4),
                     Text(
                       'Buat sendiri. Maksimal 6 tag.',
-                      style: GoogleFonts.dmSans(
+                      style: AppFonts.dmSans(
                         fontSize: 13,
                         color: AppColors.muted,
                       ),
@@ -168,7 +167,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                   ),
                   child: Text(
                     '${_tags.length}/6',
-                    style: GoogleFonts.dmSans(
+                    style: AppFonts.dmSans(
                       fontSize: 12,
                       color: AppColors.accent,
                       fontWeight: FontWeight.w500,
@@ -182,7 +181,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
             // Form Input Tag
             Text(
               'Nama tag',
-              style: GoogleFonts.dmSans(
+              style: AppFonts.dmSans(
                 fontSize: 12,
                 color: AppColors.muted,
               ),
@@ -202,7 +201,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                     alignment: Alignment.centerLeft,
                     child: TextField(
                       controller: _inputController,
-                      style: GoogleFonts.dmSans(
+                      style: AppFonts.dmSans(
                         fontSize: 15,
                         color: AppColors.text,
                       ),
@@ -248,7 +247,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
               alignment: Alignment.centerRight,
               child: Text(
                 '$charCount/16',
-                style: GoogleFonts.dmSans(
+                style: AppFonts.dmSans(
                   fontSize: 12,
                   color: AppColors.muted,
                 ),
@@ -259,7 +258,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
             // Pratinjau
             Text(
               'Pratinjau',
-              style: GoogleFonts.dmSans(
+              style: AppFonts.dmSans(
                 fontSize: 12,
                 color: AppColors.muted,
               ),
@@ -280,7 +279,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                     const SizedBox(width: 8),
                     Text(
                       currentInputText.isNotEmpty ? currentInputText : 'Hati-hati',
-                      style: GoogleFonts.dmSans(
+                      style: AppFonts.dmSans(
                         fontSize: 14,
                         color: AppColors.accent,
                         fontWeight: FontWeight.w500,
@@ -295,7 +294,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
             // Daftar Tag Kalian
             Text(
               'Tag kalian',
-              style: GoogleFonts.dmSans(
+              style: AppFonts.dmSans(
                 fontSize: 12,
                 color: AppColors.muted,
               ),
@@ -317,7 +316,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                     children: [
                       Text(
                         tag,
-                        style: GoogleFonts.dmSans(
+                        style: AppFonts.dmSans(
                           fontSize: 13,
                           color: AppColors.text,
                         ),
@@ -364,7 +363,7 @@ class _ReactionTagBottomSheetState extends State<ReactionTagBottomSheet> {
                       )
                     : Text(
                         'Simpan tag',
-                        style: GoogleFonts.dmSans(
+                        style: AppFonts.dmSans(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
                         ),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter/services.dart';
 import '../../theme/app_theme.dart';
@@ -19,7 +18,7 @@ class InviteSheet extends StatelessWidget {
             Container(width: 40, height: 4,
                 decoration: BoxDecoration(color: AppColors.muted.withValues(alpha: 0.4), borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 20),
-            Text('Kode Undangan', style: GoogleFonts.fraunces(fontSize: 22, color: AppColors.text)),
+            Text('Kode Undangan', style: AppFonts.fraunces(fontSize: 22, color: AppColors.text)),
             const SizedBox(height: 16),
             Container(
               width: double.infinity,
@@ -28,7 +27,7 @@ class InviteSheet extends StatelessWidget {
               child: Text(
                 inviteCode,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.dmSans(fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: 5, color: AppColors.accent),
+                style: AppFonts.dmSans(fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: 5, color: AppColors.accent),
               ),
             ),
             const SizedBox(height: 16),
@@ -36,7 +35,7 @@ class InviteSheet extends StatelessWidget {
               Expanded(
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.copy_rounded, size: 16, color: AppColors.text),
-                  label: Text('Salin', style: GoogleFonts.dmSans(color: AppColors.text)),
+                  label: Text('Salin', style: AppFonts.dmSans(color: AppColors.text)),
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Color(0xFF3B414B)),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -54,7 +53,7 @@ class InviteSheet extends StatelessWidget {
               Expanded(
                 child: FilledButton.icon(
                   icon: const Icon(Icons.share_rounded, size: 16, color: AppColors.bg),
-                  label: Text('Bagikan', style: GoogleFonts.dmSans(color: AppColors.bg, fontWeight: FontWeight.w600)),
+                  label: Text('Bagikan', style: AppFonts.dmSans(color: AppColors.bg, fontWeight: FontWeight.w600)),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.accent,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),

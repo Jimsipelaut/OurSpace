@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../home_provider.dart';
 import '../../../data/model/important_date_model.dart';
@@ -52,7 +51,7 @@ class CountdownCard extends StatelessWidget {
                       children: [
                         Text(
                           nearest.title.toUpperCase(),
-                          style: GoogleFonts.dmSans(
+                          style: AppFonts.dmSans(
                             fontSize: 9,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 2.8,
@@ -62,7 +61,7 @@ class CountdownCard extends StatelessWidget {
                         const SizedBox(height: 3),
                         Text(
                           formatDate(nearest.date),
-                          style: GoogleFonts.dmSans(fontSize: 12, color: AppColors.muted),
+                          style: AppFonts.dmSans(fontSize: 12, color: AppColors.muted),
                         ),
                         if (isToday) ...[
                           const SizedBox(height: 6),
@@ -73,7 +72,7 @@ class CountdownCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text('🎉 Hari ini!',
-                                style: GoogleFonts.dmSans(fontSize: 12, color: AppColors.accent, fontWeight: FontWeight.w600)),
+                                style: AppFonts.dmSans(fontSize: 12, color: AppColors.accent, fontWeight: FontWeight.w600)),
                           ),
                         ],
                       ],
@@ -85,7 +84,7 @@ class CountdownCard extends StatelessWidget {
                       if (isToday)
                         Text(
                           liveCountdown(_parseDate(nearest.date)),
-                          style: GoogleFonts.fraunces(
+                          style: AppFonts.fraunces(
                             fontSize: 28,
                             height: 1,
                             fontWeight: FontWeight.w400,
@@ -99,7 +98,7 @@ class CountdownCard extends StatelessWidget {
                           children: [
                             Text(
                               '$nearestDays',
-                              style: GoogleFonts.fraunces(
+                              style: AppFonts.fraunces(
                                 fontSize: 56,
                                 height: 0.9,
                                 fontWeight: FontWeight.w400,
@@ -108,7 +107,7 @@ class CountdownCard extends StatelessWidget {
                             ),
                             const SizedBox(width: 6),
                             Text('hari lagi',
-                                style: GoogleFonts.dmSans(fontSize: 13, color: AppColors.textSoft)),
+                                style: AppFonts.dmSans(fontSize: 13, color: AppColors.textSoft)),
                           ],
                         ),
                     ],
@@ -120,8 +119,8 @@ class CountdownCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('TANGGAL PENTING',
-                      style: GoogleFonts.dmSans(fontSize: 10, letterSpacing: 2.4, fontWeight: FontWeight.w700, color: AppColors.accent)),
-                  Text('Belum ada', style: GoogleFonts.dmSans(fontSize: 13, color: AppColors.muted)),
+                      style: AppFonts.dmSans(fontSize: 10, letterSpacing: 2.4, fontWeight: FontWeight.w700, color: AppColors.accent)),
+                  Text('Belum ada', style: AppFonts.dmSans(fontSize: 13, color: AppColors.muted)),
                 ],
               ),
             ],
@@ -138,9 +137,9 @@ class CountdownCard extends StatelessWidget {
                     children: [
                       Container(width: 5, height: 5, decoration: BoxDecoration(color: AppColors.muted.withValues(alpha: 0.5), shape: BoxShape.circle)),
                       const SizedBox(width: 10),
-                      Expanded(child: Text(item.title, style: GoogleFonts.dmSans(fontSize: 13, color: AppColors.text))),
+                      Expanded(child: Text(item.title, style: AppFonts.dmSans(fontSize: 13, color: AppColors.text))),
                       Text(d == 0 ? 'Hari ini' : '$d hari',
-                          style: GoogleFonts.dmSans(fontSize: 12, color: AppColors.muted)),
+                          style: AppFonts.dmSans(fontSize: 12, color: AppColors.muted)),
                     ],
                   ),
                 );
@@ -161,7 +160,7 @@ class CountdownCard extends StatelessWidget {
                     const Icon(Icons.add, color: AppColors.accent, size: 16),
                     const SizedBox(width: 6),
                     Text('Tambah tanggal penting',
-                        style: GoogleFonts.dmSans(fontSize: 13, color: AppColors.accent, fontWeight: FontWeight.w500)),
+                        style: AppFonts.dmSans(fontSize: 13, color: AppColors.accent, fontWeight: FontWeight.w500)),
                   ]),
                 ),
               ),

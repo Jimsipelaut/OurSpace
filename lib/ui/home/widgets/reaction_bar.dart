@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../home_provider.dart';
 import '../../theme/app_theme.dart';
 
@@ -108,7 +107,7 @@ class ReactionChipState extends State<ReactionChip> with SingleTickerProviderSta
           ),
           child: Text(
             widget.tag,
-            style: GoogleFonts.dmSans(
+            style: AppFonts.dmSans(
               fontSize: 13,
               fontWeight: widget.selected ? FontWeight.w600 : FontWeight.normal,
               color: widget.selected ? AppColors.accent : AppColors.text,
