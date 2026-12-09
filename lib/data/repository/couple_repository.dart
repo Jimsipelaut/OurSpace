@@ -133,6 +133,18 @@ class CoupleRepository {
   }
 
   /// Update daftar custom reaction tags (D-16, maksimal 6 tag, panjang <= 16 karakter)
+  /// Stream dokumen couple untuk live update (mis. reactionTags).
+  Stream<CoupleModel?> observeCouple(String coupleId) {
+    return _firestore
+        .collection(FirestoreCollections.couples)
+        .doc(coupleId)
+        .snapshots()
+        .map((snapshot) {
+      if (!snapshot.exists || snapshot.data() == null) return null;
+      return CoupleModel.fromMap(snapshot.id, snapshot.data()!);
+    });
+  }
+
   Future<void> updateReactionTags(String coupleId, List<String> tags) async {
     final cleanTags = tags
         .map((t) => t.trim())

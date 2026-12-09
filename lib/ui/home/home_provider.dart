@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import '../../data/model/couple_model.dart';
 import '../../data/model/important_date_model.dart';
@@ -43,7 +42,7 @@ class HomeProvider with ChangeNotifier {
   StreamSubscription<List<MomentModel>>? _momentSub;
   StreamSubscription<List<ImportantDateModel>>? _dateSub;
   StreamSubscription<List<ReactionModel>>? _reactionSub;
-  StreamSubscription<DocumentSnapshot>? _coupleSub;
+  StreamSubscription<CoupleModel?>? _coupleSub;
 
   // In-memory cache untuk decode foto Base64 agar tidak freeze UI thread tiap build (H4)
   final Map<String, Uint8List> _decodedImageCache = {};
@@ -173,14 +172,10 @@ class HomeProvider with ChangeNotifier {
       );
 
       // 4. Langganan dokumen Couple untuk live update reactionTags
-      _coupleSub = FirebaseFirestore.instance
-          .collection('couples')
-          .doc(coupleId)
-          .snapshots()
-          .listen(
-        (snapshot) {
-          if (snapshot.exists && snapshot.data() != null) {
-            _couple = CoupleModel.fromMap(snapshot.id, snapshot.data()!);
+      _coupleSub = _coupleRepository.observeCouple(coupleId).listen(
+        (couple) {
+          if (couple != null) {
+            _couple = couple;
             notifyListeners();
           }
         },
