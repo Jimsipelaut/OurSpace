@@ -1,1 +1,17 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Log hanya lewat AppLog (lib/data/utils/app_log.dart).
+    avoid_print: true
+    # Future yang tidak di-await harus eksplisit (unawaited()).
+    unawaited_futures: true

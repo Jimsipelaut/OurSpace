@@ -3,6 +3,7 @@ import '../../data/model/user_model.dart';
 import '../../data/repository/auth_repository.dart';
 
 import '../../data/utils/widget_sync_manager.dart';
+import '../../data/utils/app_log.dart';
 
 enum AuthStatus {
   initial,
@@ -145,7 +146,7 @@ class AuthProvider with ChangeNotifier {
 
   String _parseAuthError(dynamic error) {
     final msg = error.toString();
-    debugPrint('AUTH ERROR DETAILS: $msg'); // <-- Log error asli untuk debugging
+    AppLog.error('Auth', 'Error details', msg);
     if (msg.contains('user-not-found') || msg.contains('wrong-password') || msg.contains('invalid-credential')) {
       return 'Email atau password salah';
     } else if (msg.contains('email-already-in-use')) {

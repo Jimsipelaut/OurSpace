@@ -17,6 +17,7 @@ import 'ui/home/home_provider.dart';
 import 'ui/moment/moment_provider.dart';
 import 'ui/splash/splash_screen.dart';
 import 'ui/theme/app_theme.dart';
+import 'data/utils/app_log.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,14 +33,14 @@ void main() async {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
     await FcmService.initialize();
   } catch (e, stack) {
-    debugPrint('Firebase initialization failed: $e\n$stack');
+    AppLog.error('Main', 'Firebase initialization failed', e, stack);
   }
 
   // Inisialisasi locale formatting tanggal (id_ID) untuk intl
   try {
     await initializeDateFormatting('id_ID', null);
   } catch (e) {
-    debugPrint('DateFormatting initialization failed: $e');
+    AppLog.error('Main', 'DateFormatting initialization failed', e);
   }
 
   runApp(const PufLuvApp());
