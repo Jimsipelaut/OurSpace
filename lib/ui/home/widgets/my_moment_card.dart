@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../home_provider.dart';
 import '../../theme/app_theme.dart';
 
@@ -42,12 +41,12 @@ class MyMomentCard extends StatelessWidget {
               children: [
                 Text(
                   'Moment Kamu',
-                  style: GoogleFonts.dmSans(fontSize: 10, letterSpacing: 1.8, fontWeight: FontWeight.w600, color: AppColors.accent),
+                  style: AppFonts.dmSans(fontSize: 10, letterSpacing: 1.8, fontWeight: FontWeight.w600, color: AppColors.accent),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   my?.caption.isNotEmpty == true ? my!.caption : 'Belum ada moment hari ini',
-                  style: GoogleFonts.dmSans(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.text),
+                  style: AppFonts.dmSans(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.text),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -55,7 +54,7 @@ class MyMomentCard extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     formatTimeAgo(my.updatedAt.toDate()),
-                    style: GoogleFonts.dmSans(fontSize: 11, color: AppColors.muted),
+                    style: AppFonts.dmSans(fontSize: 11, color: AppColors.muted),
                   ),
                 ],
               ],
@@ -73,7 +72,7 @@ class MyMomentCard extends StatelessWidget {
               ),
               child: Text(
                 my != null ? 'Ganti' : 'Tambah',
-                style: GoogleFonts.dmSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.accent),
+                style: AppFonts.dmSans(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.accent),
               ),
             ),
           ),

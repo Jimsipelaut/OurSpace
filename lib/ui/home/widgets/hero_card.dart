@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../home_provider.dart';
 import '../../theme/app_theme.dart';
 
@@ -72,7 +71,7 @@ class HeroCard extends StatelessWidget {
                     const Icon(Icons.favorite_rounded, color: AppColors.accent, size: 13),
                     const SizedBox(width: 6),
                     Text(partnerReaction.tag,
-                        style: GoogleFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.text)),
+                        style: AppFonts.dmSans(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.text)),
                   ]),
                 ),
               ),
@@ -106,7 +105,7 @@ class HeroCard extends StatelessWidget {
                     partner?.caption.isNotEmpty == true
                         ? partner!.caption
                         : (partner == null ? 'Belum ada moment dari pasangan' : 'Tanpa caption'),
-                    style: GoogleFonts.dmSans(
+                    style: AppFonts.dmSans(
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
                       height: 1.25,
@@ -118,7 +117,7 @@ class HeroCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     partner != null ? formatTimeAgo(partner.updatedAt.toDate()) : 'Pasangan',
-                    style: GoogleFonts.dmSans(fontSize: 12, color: AppColors.textSoft),
+                    style: AppFonts.dmSans(fontSize: 12, color: AppColors.textSoft),
                   ),
                 ],
               ),
@@ -149,7 +148,7 @@ class Placeholder extends StatelessWidget {
           const Icon(Icons.favorite_border_rounded, size: 44, color: Color(0xFF5A626E)),
           const SizedBox(height: 10),
           Text('Menunggu foto dari pasangan',
-              style: GoogleFonts.dmSans(fontSize: 13, color: const Color(0xFF5A626E))),
+              style: AppFonts.dmSans(fontSize: 13, color: const Color(0xFF5A626E))),
         ],
       ),
     );
@@ -226,7 +225,7 @@ class QuickReactButtonState extends State<QuickReactButton> with SingleTickerPro
                             border: Border.all(color: sel ? AppColors.accent : Colors.transparent),
                           ),
                           child: Text(tag,
-                              style: GoogleFonts.dmSans(fontSize: 12, color: sel ? AppColors.accent : AppColors.text)),
+                              style: AppFonts.dmSans(fontSize: 12, color: sel ? AppColors.accent : AppColors.text)),
                         ),
                       );
                     }).toList(),

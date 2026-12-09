@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Token warna resmi OurSpace (Luxury Dark Theme, keputusan D-19).
 /// Nilainya diambil langsung dari desain Home / Tag balasan / Widget 4×2.
@@ -24,6 +23,48 @@ class AppColors {
   static const cardBorder = Color(0x0FFFFFFF);
 }
 
+
+/// Font lokal ter-bundle (assets/fonts/), pengganti google_fonts runtime.
+///
+/// DM Sans (400/500/600/700) dan Fraunces (400/600) disertakan di APK
+/// agar tipografi Luxury Dark tampil benar sejak pertama dibuka,
+/// termasuk tanpa internet (keputusan D-26).
+class AppFonts {
+  AppFonts._();
+
+  static TextStyle dmSans({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+  }) =>
+      TextStyle(
+        fontFamily: 'DMSans',
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color,
+        letterSpacing: letterSpacing,
+        height: height,
+      );
+
+  static TextStyle fraunces({
+    double? fontSize,
+    FontWeight? fontWeight,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+  }) =>
+      TextStyle(
+        fontFamily: 'Fraunces',
+        fontSize: fontSize,
+        fontWeight: fontWeight,
+        color: color,
+        letterSpacing: letterSpacing,
+        height: height,
+      );
+}
+
 /// Gaya teks bersama: DM Sans untuk UI, Fraunces untuk angka/judul besar.
 class AppText {
   AppText._();
@@ -35,7 +76,7 @@ class AppText {
     double? letterSpacing,
     double? height,
   }) =>
-      GoogleFonts.dmSans(
+      AppFonts.dmSans(
         fontSize: size,
         fontWeight: weight,
         color: color,
@@ -48,7 +89,7 @@ class AppText {
     Color color = AppColors.text,
     double height = 1.1,
   }) =>
-      GoogleFonts.fraunces(
+      AppFonts.fraunces(
         fontSize: size,
         fontWeight: FontWeight.w400,
         color: color,
@@ -56,7 +97,7 @@ class AppText {
       );
 
   /// Label kecil kapital, mis. "ANNIVERSARY".
-  static TextStyle label({Color color = AppColors.accent}) => GoogleFonts.dmSans(
+  static TextStyle label({Color color = AppColors.accent}) => AppFonts.dmSans(
         fontSize: 10,
         fontWeight: FontWeight.w500,
         letterSpacing: 2.6,
@@ -82,7 +123,7 @@ class AppTheme {
   static ThemeData dark() {
     final base = ThemeData(brightness: Brightness.dark, useMaterial3: true);
 
-    final textTheme = GoogleFonts.dmSansTextTheme(base.textTheme).apply(
+    final textTheme = base.textTheme.apply(fontFamily: 'DMSans',
       bodyColor: AppColors.text,
       displayColor: AppColors.text,
     );
