@@ -1,4 +1,4 @@
-# Puvluf — Private Couple Moment App
+# OurSpace — Private Couple Moment App
 
 <p align="center">
   <img src="https://img.shields.io/badge/Flutter-3.29%2B-02569B?logo=flutter&logoColor=white" alt="Flutter">
@@ -22,7 +22,7 @@ Proyek ini dirancang dan dikembangkan oleh:
 
 * **Author**: [@Jimsipelaut](https://github.com/Jimsipelaut)
 * **GitHub Profile**: [https://github.com/Jimsipelaut](https://github.com/Jimsipelaut)
-* **Official Repository**: [https://github.com/Jimsipelaut/PUFLUV-APPS](https://github.com/Jimsipelaut/PUFLUV-APPS)
+* **Official Repository**: [https://github.com/Jimsipelaut/OurSpace](https://github.com/Jimsipelaut/OurSpace)
 
 ---
 
@@ -90,14 +90,14 @@ Berbeda dengan APK versi *debug* (~180 MB) yang memuat tools kompilasi internal,
 
 | Varian APK | Ukuran File | Target Arsitektur & Rekomendasi |
 |---|---|---|
-| **`Puvluf-arm64-19MB.apk`** | **18.9 MB** | **Direkomendasikan untuk Redmi Note 10S** dan seluruh smartphone Android modern 64-bit (*sangat ringan, lebih hemat penyimpanan dari WhatsApp*). |
-| **`Puvluf-Universal-50MB.apk`** | **50.9 MB** | Berisi seluruh ABI (ARMv7, ARM64, x86_64), siap dipasang di tipe HP Android apa pun. |
+| **`OurSpace-arm64-19MB.apk`** | **18.9 MB** | **Direkomendasikan untuk Redmi Note 10S** dan seluruh smartphone Android modern 64-bit (*sangat ringan, lebih hemat penyimpanan dari WhatsApp*). |
+| **`OurSpace-Universal-50MB.apk`** | **50.9 MB** | Berisi seluruh ABI (ARMv7, ARM64, x86_64), siap dipasang di tipe HP Android apa pun. |
 
 ---
 
 ## 📂 Struktur Proyek
 ```text
-PUFLUV-APPS/
+OurSpace/
 ├── android/                   # Native Android wrapper & AppWidget RemoteViews
 │   └── app/src/main/
 │       ├── kotlin/com/pufluv/app/PufluvWidgetProvider.kt

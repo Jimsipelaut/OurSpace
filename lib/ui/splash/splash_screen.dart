@@ -89,7 +89,7 @@ class _SplashScreenState extends State<SplashScreen> {
               Padding(
                 padding: const EdgeInsets.only(left: 8),
                 child: Text(
-                  'PUFLUV',
+                  'OURSPACE',
                   style: AppText.body(
                     14,
                     weight: FontWeight.w500,

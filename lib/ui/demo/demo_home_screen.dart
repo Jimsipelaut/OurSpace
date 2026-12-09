@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_widgets.dart';
 
-/// Mode Demo Puvluf (Batch 2 / pra-pameran).
+/// Mode Demo OurSpace (Batch 2 / pra-pameran).
 ///
 /// Layar mandiri berisi data contoh — TIDAK terhubung ke Firebase,
 /// tidak perlu login, dan tidak menulis apa pun ke server. Tujuannya

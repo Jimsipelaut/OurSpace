@@ -1,5 +1,7 @@
 # PROGRESS
 
+> **Catatan migrasi (9 Desember 2026):** OurSpace adalah kelanjutan project Puvluf. Repository ini dimigrasikan dari `Jimsipelaut/PUFLUV-APPS` dengan seluruh histori commit yang utuh; catatan historis di bawah ini tetap merujuk nama Puvluf sesuai konteks waktunya.
+
 Status: `[ ]` TODO · `[~]` IN PROGRESS · `[x]` DONE · `[!]` BLOCKED
 Deadline: **25 Oktober 2026**. Terakhir diperbarui: 2026-11-02.
 

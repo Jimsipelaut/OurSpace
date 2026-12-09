@@ -1,5 +1,7 @@
 # Batch 2 — Mode Demo + Fondasi FCM (D-25)
 
+> **Catatan migrasi (9 Desember 2026):** OurSpace adalah kelanjutan project Puvluf. Repository ini dimigrasikan dari `Jimsipelaut/PUFLUV-APPS` dengan seluruh histori commit yang utuh; catatan historis di bawah ini tetap merujuk nama Puvluf sesuai konteks waktunya.
+
 Kode batch ini disiapkan untuk di-build dan diuji di mesin lokal
 pemilik proyek (Flutter SDK tidak tersedia di lingkungan penyiapan).
 Status: **belum terverifikasi build** sampai langkah verifikasi di

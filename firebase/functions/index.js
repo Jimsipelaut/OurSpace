@@ -1,5 +1,5 @@
 /**
- * Pengirim push Puvluf (OPSIONAL — butuh plan Blaze).
+ * Pengirim push OurSpace (OPSIONAL — butuh plan Blaze).
  *
  * Trigger: setiap penulisan couples/{cid}/moments/{uid}.
  * Aksi: kirim data message FCM ke token pasangan (users/{partner}.fcmToken)
