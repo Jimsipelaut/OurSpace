@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/reaction_model.dart';
 import '../firestore_collections.dart';
+import '../utils/push_notifier.dart';
 
 class ReactionRepository {
   final FirebaseFirestore _firestore;
@@ -36,5 +37,6 @@ class ReactionRepository {
       'tag': cleanTag,
       'updatedAt': Timestamp.now(),
     });
+    PushNotifier.notifyReaction(coupleId: coupleId, tag: cleanTag);
   }
 }

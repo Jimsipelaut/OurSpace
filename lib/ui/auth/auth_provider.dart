@@ -4,6 +4,7 @@ import '../../data/repository/auth_repository.dart';
 
 import '../../data/utils/widget_sync_manager.dart';
 import '../../data/utils/app_log.dart';
+import '../../data/utils/fcm_service.dart';
 
 enum AuthStatus {
   initial,
@@ -63,6 +64,7 @@ class AuthProvider with ChangeNotifier {
     try {
       _user = await _repository.login(email: email, password: password);
       _status = AuthStatus.authenticated;
+      await FcmService.syncTokenForCurrentUser();
       notifyListeners();
       return true;
     } catch (e) {
@@ -91,6 +93,9 @@ class AuthProvider with ChangeNotifier {
       );
       _status = AuthStatus.authenticated;
       notifyListeners();
+      // Token harus tersimpan sejak akun dibuat, bukan menunggu
+      // startup/login berikutnya (celah uji dua HP 10 Des 2026).
+      await FcmService.syncTokenForCurrentUser();
       return true;
     } catch (e) {
       _errorMessage = _parseAuthError(e);

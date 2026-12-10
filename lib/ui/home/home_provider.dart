@@ -11,6 +11,7 @@ import '../../data/repository/moment_repository.dart';
 import '../../data/repository/reaction_repository.dart';
 import '../../data/utils/widget_sync_manager.dart';
 import '../../data/utils/app_log.dart';
+import '../../data/utils/fcm_service.dart';
 
 class HomeProvider with ChangeNotifier {
   final CoupleRepository _coupleRepository;
@@ -124,6 +125,9 @@ class HomeProvider with ChangeNotifier {
       return;
     }
 
+    // Pastikan token perangkat ini tersimpan setiap Home dibuka,
+    // apa pun jalur masuknya (register/login/sesi tersimpan).
+    FcmService.syncTokenForCurrentUser();
     _loadCoupleAndSubscribe(coupleId);
   }
 
@@ -164,6 +168,7 @@ class HomeProvider with ChangeNotifier {
       _reactionSub = _reactionRepository.getReactionsStream(coupleId).listen(
         (reactionsList) {
           _reactions = reactionsList;
+          _syncNativeWidget();
           notifyListeners();
         },
         onError: (err) {
@@ -176,6 +181,7 @@ class HomeProvider with ChangeNotifier {
         (couple) {
           if (couple != null) {
             _couple = couple;
+            _syncNativeWidget();
             notifyListeners();
           }
         },
@@ -226,6 +232,8 @@ class HomeProvider with ChangeNotifier {
       partnerMoment: partnerMoment,
       myMoment: myMoment,
       dates: _dates,
+      partnerReactionTag: partnerReaction?.tag,
+      myReactionTags: reactionTags,
     );
   }
 

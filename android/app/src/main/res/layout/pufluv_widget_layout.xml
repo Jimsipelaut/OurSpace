@@ -56,24 +56,44 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="top"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="14dp">
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="10dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:orientation="horizontal">
 
         <TextView
             android:id="@+id/widget_mood_badge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
             android:background="@drawable/widget_pill_bg"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
             android:paddingTop="3dp"
             android:paddingBottom="3dp"
-            android:textSize="14sp"
+            android:textSize="12sp"
             android:textColor="#FAF6F1"
             android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_reaction_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/widget_pill_bg"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textSize="11sp"
+            android:textColor="#FAF6F1"
+            android:visibility="gone" />
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/widget_countdown_container"
@@ -107,7 +127,7 @@
                     android:includeFontPadding="false"
                     android:text="8"
                     android:textColor="#FAF6F1"
-                    android:textSize="26sp"
+                    android:textSize="19sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -118,10 +138,62 @@
                     android:layout_marginBottom="3dp"
                     android:text="hari lagi"
                     android:textColor="#E6D3C3"
-                    android:textSize="10sp" />
+                    android:textSize="9sp" />
             </LinearLayout>
         </LinearLayout>
     </RelativeLayout>
+
+    <!-- Reaksi cepat: ketuk langsung terkirim, tanpa membuka aplikasi -->
+    <LinearLayout
+        android:id="@+id/widget_quick_reactions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="42dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_quick_reaction_1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_pill_bg"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textSize="11sp"
+            android:textColor="#FAF6F1"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_quick_reaction_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/widget_pill_bg"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textSize="11sp"
+            android:textColor="#FAF6F1"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/widget_quick_reaction_3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/widget_pill_bg"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:textSize="11sp"
+            android:textColor="#FAF6F1"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <!-- BOTTOM BAR WIDGET: Caption & Waktu -->
     <LinearLayout
@@ -129,9 +201,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="14dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="104dp"
+        android:layout_marginBottom="10dp"
         android:visibility="gone"
         android:orientation="vertical">
 
@@ -140,10 +212,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:maxLines="2"
+            android:maxLines="1"
             android:text="lagi makan nih hehe"
             android:textColor="#FAF6F1"
-            android:textSize="15sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
@@ -153,6 +225,24 @@
             android:layout_marginTop="3dp"
             android:text="2 jam lalu"
             android:textColor="#D4CCC3"
-            android:textSize="11sp" />
+            android:textSize="10sp" />
     </LinearLayout>
+
+    <!-- Tombol ganti moment langsung dari widget -->
+    <TextView
+        android:id="@+id/widget_new_moment_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/widget_pill_bg"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:text="+ Moment"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="#FAF6F1" />
 </FrameLayout>

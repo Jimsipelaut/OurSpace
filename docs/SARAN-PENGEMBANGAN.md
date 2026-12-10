@@ -6,7 +6,7 @@ pengembangannya bila budget tersedia. Ditulis untuk bahan presentasi
 pameran: keterbatasan disampaikan sebagai trade-off yang disadari,
 bukan kekurangan yang disembunyikan.
 
-## 1. Widget & notifikasi belum live end-to-end (celah utama)
+## 1. Widget & notifikasi live end-to-end (sedang dikerjakan, D-29)
 
 **Kondisi sekarang.** Fondasi FCM sudah terpasang di aplikasi
 (`firebase_messaging`, token tersimpan di `users/{uid}.fcmToken`,
@@ -23,12 +23,14 @@ akan bisa diekstrak siapa pun dari file APK publik.
 
 **Jalur pengembangan (berurutan dari termurah):**
 
-1. **Cloudflare Worker sebagai pengirim (gratis).** Aplikasi memanggil
-   Worker dengan Firebase ID token; Worker memverifikasi token,
-   membaca `fcmToken` pasangan lewat Firestore REST dengan
-   service-account secret yang tersimpan di Worker, lalu mengirim
-   FCM HTTP v1. Kuota gratis 100 ribu request/hari — jauh di atas
-   kebutuhan 2 pengguna. Tetap Rp0, tanpa Blaze.
+1. **Cloudflare Worker sebagai pengirim (gratis) — DIPILIH & DIBANGUN
+   (D-29, 10 Des 2026).** Kode Worker di `cloudflare/`, pemanggil di
+   `lib/data/utils/push_notifier.dart`. Tinggal deploy: akun
+   Cloudflare gratis + secret service account + isi endpoint,
+   lalu uji dua HP. Kuota gratis 100 ribu request/hari. Tetap Rp0,
+   tanpa Blaze. Alternatif migrasi Supabase dipertimbangkan dan
+   ditolak untuk sekarang: terlalu besar menjelang pameran dan
+   widget Android tetap membutuhkan FCM.
 2. **WorkManager polling 15 menit (gratis, di perangkat).** Cadangan
    bila push gagal: aplikasi memeriksa moment pasangan secara berkala
    di latar belakang dan me-refresh widget. Tidak seketika, tapi

@@ -1,7 +1,11 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:path_provider/path_provider.dart';
 import '../firestore_collections.dart';
 import 'app_log.dart';
 
@@ -15,6 +19,22 @@ import 'app_log.dart';
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   final data = message.data;
+  if (data['type'] == 'reaction') {
+    try {
+      final tag = data['tag'];
+      if (tag != null && tag.isNotEmpty) {
+        await HomeWidget.saveWidgetData<String>('partner_reaction_tag', tag);
+        await HomeWidget.updateWidget(
+          name: 'PufluvWidgetProvider',
+          androidName: 'PufluvWidgetProvider',
+          qualifiedAndroidName: 'com.pufluv.app.PufluvWidgetProvider',
+        );
+      }
+    } catch (e) {
+      AppLog.error('FCM', 'Background reaction handler gagal', e);
+    }
+    return;
+  }
   if (data['type'] != 'moment_updated') return;
 
   try {
@@ -28,6 +48,17 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
         'partner_mood_emoji',
         mood.isEmpty ? null : mood,
       );
+    }
+    // Foto ikut live lewat thumbnail kecil di payload push: tulis ke
+    // file widget yang sama seperti WidgetSyncManager, foto penuh
+    // menyusul saat aplikasi dibuka.
+    final thumb = data['thumb'];
+    if (thumb != null && thumb.isNotEmpty) {
+      final dir = await getApplicationSupportDirectory();
+      final file = File('${dir.path}/partner_moment_widget.jpg');
+      await file.writeAsBytes(base64Decode(thumb), flush: true);
+      await HomeWidget.saveWidgetData<String>(
+          'partner_image_path', file.absolute.path);
     }
     await HomeWidget.saveWidgetData<String>('partner_time_ago', 'Baru saja');
     await HomeWidget.updateWidget(
@@ -82,10 +113,13 @@ class FcmService {
       if (user == null) return;
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null) return;
+      // set+merge, bukan update: update gagal bila dokumen belum ada
+      // dan kegagalannya dulu tertelan diam-diam (0/17 user punya token).
       await FirebaseFirestore.instance
           .collection(FirestoreCollections.users)
           .doc(user.uid)
-          .update({'fcmToken': token});
+          .set({'fcmToken': token}, SetOptions(merge: true));
+      AppLog.info('FCM', 'fcmToken tersimpan untuk ${user.uid}');
     } catch (e) {
       // Dokumen user belum ada / sedang offline: token akan dicoba
       // lagi pada initialize() berikutnya. Jangan ganggu alur login.

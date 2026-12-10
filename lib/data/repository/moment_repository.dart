@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../model/moment_model.dart';
 import '../firestore_collections.dart';
+import '../utils/push_notifier.dart';
 
 class MomentRepository {
   final FirebaseFirestore _firestore;
@@ -31,6 +32,9 @@ class MomentRepository {
 
     // D-04: Menimpa dokumen moments/{uid} secara atomik tanpa merge flag
     await momentRef.set(moment.toMap());
+    // D-29: beri tahu pasangan lewat pengirim push (fire-and-forget)
+    PushNotifier.notifyMoment(
+        coupleId: coupleId, caption: caption, mood: mood, photoBase64: photoBase64);
   }
 
   /// Update caption dan/atau mood saja tanpa upload ulang data foto (M8)
@@ -51,6 +55,7 @@ class MomentRepository {
       if (mood != null) 'mood': mood,
       'updatedAt': Timestamp.now(),
     });
+    PushNotifier.notifyMoment(coupleId: coupleId, caption: caption, mood: mood);
   }
 
   Future<MomentModel?> getMoment({
