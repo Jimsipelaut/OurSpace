@@ -15,6 +15,7 @@ class WidgetSyncManager {
     MomentModel? myMoment,
     List<ImportantDateModel>? dates,
     String? partnerReactionTag,
+    List<String>? myReactionTags,
   }) async {
     try {
       final activeMoment = partnerMoment ?? myMoment;
@@ -79,6 +80,15 @@ class WidgetSyncManager {
             ? partnerReactionTag
             : null,
       );
+
+      for (var i = 0; i < 3; i++) {
+        await HomeWidget.saveWidgetData<String>(
+          'my_reaction_tag_${i + 1}',
+          (myReactionTags != null && i < myReactionTags.length)
+              ? myReactionTags[i]
+              : null,
+        );
+      }
 
       // 3. Simpan Countdown Terdekat (hanya daysUntil >= 0)
       if (dates != null && dates.isNotEmpty) {

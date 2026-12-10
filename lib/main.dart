@@ -8,7 +8,10 @@ import 'data/repository/auth_repository.dart';
 import 'data/repository/couple_repository.dart';
 import 'data/repository/date_repository.dart';
 import 'data/repository/moment_repository.dart';
+import 'package:home_widget/home_widget.dart';
+
 import 'data/utils/fcm_service.dart';
+import 'data/utils/widget_callback.dart';
 import 'firebase_options.dart';
 import 'ui/auth/auth_provider.dart';
 import 'ui/couple/couple_provider.dart';
@@ -31,6 +34,8 @@ void main() async {
     // aplikasi ditutup + fondasi token perangkat. Kegagalan FCM
     // tidak boleh menghalangi aplikasi berjalan.
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+    // Tombol reaksi cepat di widget: callback latar, tanpa buka aplikasi.
+    await HomeWidget.registerInteractivityCallback(widgetInteractivityCallback);
     await FcmService.initialize();
   } catch (e, stack) {
     AppLog.error('Main', 'Firebase initialization failed', e, stack);

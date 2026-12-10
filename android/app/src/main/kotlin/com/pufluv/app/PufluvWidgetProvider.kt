@@ -19,6 +19,7 @@ import android.graphics.RectF
 import android.graphics.Shader
 import android.view.View
 import android.widget.RemoteViews
+import es.antonborri.home_widget.HomeWidgetBackgroundIntent
 import es.antonborri.home_widget.HomeWidgetPlugin
 import java.io.File
 
@@ -164,6 +165,30 @@ class PufluvWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(
                 R.id.widget_new_moment_button, momentPendingIntent)
+
+            // Tombol reaksi cepat (maks 3 tag pertama pengguna):
+            // broadcast latar ke callback Dart, aplikasi tidak dibuka.
+            val quickIds = listOf(
+                R.id.widget_quick_reaction_1,
+                R.id.widget_quick_reaction_2,
+                R.id.widget_quick_reaction_3
+            )
+            for ((index, viewId) in quickIds.withIndex()) {
+                val tag = widgetData.getString("my_reaction_tag_${index + 1}", null)
+                if (!tag.isNullOrBlank()) {
+                    views.setTextViewText(viewId, tag)
+                    views.setViewVisibility(viewId, View.VISIBLE)
+                    val bgIntent = HomeWidgetBackgroundIntent.getBroadcast(
+                        context,
+                        Uri.parse(
+                            "ourspace://reaction?tag=" + Uri.encode(tag)
+                        )
+                    )
+                    views.setOnClickPendingIntent(viewId, bgIntent)
+                } else {
+                    views.setViewVisibility(viewId, View.GONE)
+                }
+            }
 
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }

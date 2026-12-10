@@ -181,6 +181,7 @@ class HomeProvider with ChangeNotifier {
         (couple) {
           if (couple != null) {
             _couple = couple;
+            _syncNativeWidget();
             notifyListeners();
           }
         },
@@ -232,6 +233,7 @@ class HomeProvider with ChangeNotifier {
       myMoment: myMoment,
       dates: _dates,
       partnerReactionTag: partnerReaction?.tag,
+      myReactionTags: reactionTags,
     );
   }
 
