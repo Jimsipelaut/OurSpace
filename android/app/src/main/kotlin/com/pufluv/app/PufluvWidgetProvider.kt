@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -35,6 +36,7 @@ class PufluvWidgetProvider : AppWidgetProvider() {
             val caption = widgetData.getString("partner_caption", null)
             val timeAgo = widgetData.getString("partner_time_ago", null)
             val moodEmoji = widgetData.getString("partner_mood_emoji", null)
+            val reactionTag = widgetData.getString("partner_reaction_tag", null)
             val eventTitle = widgetData.getString("nearest_event_title", null)
             val countdownNum = widgetData.getString("nearest_countdown_number", null)
             val countdownLabel = widgetData.getString("nearest_countdown_label", null)
@@ -46,6 +48,14 @@ class PufluvWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.widget_mood_badge, View.VISIBLE)
             } else {
                 views.setViewVisibility(R.id.widget_mood_badge, View.GONE)
+            }
+
+            // Reaksi terakhir pasangan, pill di samping mood
+            if (!reactionTag.isNullOrBlank()) {
+                views.setTextViewText(R.id.widget_reaction_badge, reactionTag)
+                views.setViewVisibility(R.id.widget_reaction_badge, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.widget_reaction_badge, View.GONE)
             }
 
             // Update teks caption & waktu
@@ -139,6 +149,21 @@ class PufluvWidgetProvider : AppWidgetProvider() {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_container, pendingIntent)
+
+            // Tombol "+ Moment": langsung ke layar ganti moment,
+            // tanpa mampir Home dulu (deep link dibaca HomeScreen).
+            val momentIntent = Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                data = Uri.parse("ourspace://moment-edit")
+            }
+            val momentPendingIntent = PendingIntent.getActivity(
+                context,
+                1,
+                momentIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            views.setOnClickPendingIntent(
+                R.id.widget_new_moment_button, momentPendingIntent)
 
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }

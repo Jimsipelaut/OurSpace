@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:provider/provider.dart';
 
 import '../auth/auth_provider.dart';
@@ -47,10 +48,33 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       if (mounted) setState(() => _now = DateTime.now());
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _initHomeData());
+    _listenWidgetDeepLink();
+  }
+
+  StreamSubscription<Uri?>? _widgetClickSub;
+
+  /// Tombol "+ Moment" di widget: langsung buka layar ganti moment,
+  /// tanpa mampir Home. Berlaku untuk cold start maupun aplikasi
+  /// yang sudah berjalan di latar.
+  void _listenWidgetDeepLink() {
+    HomeWidget.initiallyLaunchedFromHomeWidget().then((uri) {
+      if (uri?.host == 'moment-edit') _openMomentEdit();
+    });
+    _widgetClickSub = HomeWidget.widgetClicked.listen((uri) {
+      if (uri?.host == 'moment-edit') _openMomentEdit();
+    });
+  }
+
+  void _openMomentEdit() {
+    if (!mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const MomentEditScreen()),
+    );
   }
 
   @override
   void dispose() {
+    _widgetClickSub?.cancel();
     _clockTimer?.cancel();
     _reactionRippleCtrl.dispose();
     super.dispose();

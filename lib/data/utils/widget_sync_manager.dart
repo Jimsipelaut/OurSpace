@@ -14,6 +14,7 @@ class WidgetSyncManager {
     MomentModel? partnerMoment,
     MomentModel? myMoment,
     List<ImportantDateModel>? dates,
+    String? partnerReactionTag,
   }) async {
     try {
       final activeMoment = partnerMoment ?? myMoment;
@@ -71,6 +72,13 @@ class WidgetSyncManager {
         await HomeWidget.saveWidgetData<String>('partner_time_ago', null);
         await HomeWidget.saveWidgetData<String>('partner_mood_emoji', null);
       }
+
+      await HomeWidget.saveWidgetData<String>(
+        'partner_reaction_tag',
+        (partnerReactionTag != null && partnerReactionTag.isNotEmpty)
+            ? partnerReactionTag
+            : null,
+      );
 
       // 3. Simpan Countdown Terdekat (hanya daysUntil >= 0)
       if (dates != null && dates.isNotEmpty) {
@@ -131,6 +139,7 @@ class WidgetSyncManager {
       await HomeWidget.saveWidgetData<String>('partner_caption', null);
       await HomeWidget.saveWidgetData<String>('partner_time_ago', null);
       await HomeWidget.saveWidgetData<String>('partner_mood_emoji', null);
+      await HomeWidget.saveWidgetData<String>('partner_reaction_tag', null);
       await HomeWidget.saveWidgetData<String>('nearest_event_title', null);
       await HomeWidget.saveWidgetData<String>('nearest_countdown_number', null);
       await HomeWidget.saveWidgetData<String>('nearest_countdown_label', null);
